@@ -1,0 +1,129 @@
+{
+  "formato": "receita-de-materia",
+  "versao": "0.2",
+  "identificacao": {
+    "nome": "Latão alfa Cu-Zn, medições publicadas",
+    "exemplo_simulado": false,
+    "criado_em": "2026-12-29",
+    "fontes": [
+      "Voncken e Verkroost, Powder Diffraction 12(4), 228-229, 1997, doi:10.1017/S0885715600009787",
+      "Reinhard e outros, Physical Review B 41, 1727-1734, 1990, doi:10.1103/PhysRevB.41.1727"
+    ]
+  },
+  "objeto": {
+    "geometria": {
+      "tipo": "não informada",
+      "observacao": "O resumo do artigo não descreve a peça nem a origem da amostra"
+    },
+    "representatividade": {
+      "hipotese": "A receita vale para a amostra do artigo; outra peça de latão pode ser diferente",
+      "origem": "suposto"
+    }
+  },
+  "composicao": {
+    "base": "fração atômica",
+    "elementos": [
+      {
+        "simbolo": "Cu",
+        "fracao": {
+          "valor": 0.6417,
+          "unidade": "1",
+          "incerteza_95": 0.0008,
+          "origem": "medido",
+          "observacao": "Convertido de 63,44 ± 0,04% em massa. O artigo não diz o nível de confiança do ±; aqui foi tratado como 1 desvio e dobrado."
+        }
+      },
+      {
+        "simbolo": "Zn",
+        "fracao": {
+          "valor": 0.3583,
+          "unidade": "1",
+          "incerteza_95": 0.0008,
+          "origem": "medido",
+          "observacao": "Convertido de 36,45 ± 0,06% em massa. O artigo não diz o nível de confiança do ±; aqui foi tratado como 1 desvio e dobrado."
+        }
+      }
+    ]
+  },
+  "estrutura": {
+    "rede": "cúbica de face centrada",
+    "grupo_espacial": "Fm-3m",
+    "parametro_a": {
+      "valor": 0.369612,
+      "unidade": "nm",
+      "incerteza_95": 0.00028,
+      "origem": "medido",
+      "observacao": "Difração de raios X em pó. O artigo não diz o nível de confiança do ±; aqui foi tratado como 1 desvio e dobrado."
+    },
+    "densidade": {
+      "valor": 8.43,
+      "unidade": "g/cm3",
+      "incerteza_95": 0.06,
+      "origem": "medido",
+      "observacao": "Medida diretamente, não calculada. O artigo não diz o nível de confiança do ±; aqui foi tratado como 1 desvio e dobrado."
+    }
+  },
+  "ordem_quimica": {
+    "modelo": "parâmetro de Warren-Cowley de outra amostra",
+    "alfa_primeiros_vizinhos": {
+      "valor": -0.1373,
+      "unidade": "1",
+      "incerteza_95": null,
+      "origem": "literatura",
+      "observacao": "Outro latão, com 31,1% de átomos de zinco e recozido a 473 K. Só orienta; não vira critério."
+    }
+  },
+  "defeitos": [
+    {
+      "tipo": "impurezas",
+      "estado": "nao_medido",
+      "motivo": "Cobre e zinco somam 99,89% da massa; o resto não foi identificado"
+    },
+    {
+      "tipo": "lacunas",
+      "estado": "nao_medido"
+    },
+    {
+      "tipo": "tamanho e contornos de grão",
+      "estado": "nao_medido"
+    }
+  ],
+  "fabricacao": {
+    "rota": "não informada no artigo",
+    "estado": "a_definir"
+  },
+  "criterios_de_aceitacao": [
+    {
+      "propriedade": "fracao_Zn",
+      "alvo": 0.3583,
+      "tolerancia": 0.01
+    },
+    {
+      "propriedade": "parametro_a_nm",
+      "alvo": 0.369612,
+      "tolerancia": 0.0006
+    },
+    {
+      "propriedade": "densidade_g_cm3",
+      "alvo": 8.43,
+      "tolerancia": 0.1
+    }
+  ],
+  "medicao": {
+    "tecnica": "análise química, difração de raios X em pó e medição de densidade",
+    "hipoteses": [
+      "material de uma só fase (alfa)",
+      "o ± publicado é 1 desvio padrão",
+      "tolerâncias escolhidas para este teste, não tiradas do artigo"
+    ],
+    "qualidade": {
+      "erro_lateral": {
+        "tipo": "nao_se_aplica"
+      },
+      "erro_profundidade": {
+        "tipo": "nao_se_aplica"
+      },
+      "observacao": "As técnicas usadas medem médias do material e não localizam átomos"
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "formato": "receita-de-materia",
+  "versao": "0.2",
+  "identificacao": {
+    "nome": "Alumínio puro, sonda atômica (dados reais)",
+    "exemplo_simulado": false,
+    "criado_em": "2026-12-29",
+    "fontes": [
+      "Mehrpad Monajem, Universidade de Erlangen-Nuremberg, Zenodo, doi:10.5281/zenodo.10131887, CC BY 4.0"
+    ]
+  },
+  "objeto": {
+    "geometria": {
+      "tipo": "ponta de sonda atômica",
+      "observacao": "Cerca de 40 nm de largura e 44 nm de profundidade, na reconstrução do autor"
+    },
+    "representatividade": {
+      "atomos_medidos": 2094996,
+      "hipotese": "Vale só para a ponta analisada",
+      "origem": "suposto"
+    }
+  },
+  "composicao": {
+    "base": "fração atômica",
+    "elementos": [
+      {
+        "simbolo": "Al",
+        "fracao": {
+          "valor": 1,
+          "unidade": "1",
+          "incerteza_95": null,
+          "origem": "suposto",
+          "observacao": "O conjunto é descrito como alumínio puro. Impurezas não foram quantificadas; 95% dos íons caíram nos picos de alumínio usados, e o resto inclui ruído e outros picos."
+        }
+      }
+    ]
+  },
+  "estrutura": {
+    "rede": "cúbica de face centrada",
+    "grupo_espacial": "Fm-3m",
+    "parametro_a": {
+      "valor": 0.40495,
+      "unidade": "nm",
+      "incerteza_95": null,
+      "origem": "literatura",
+      "observacao": "Valor usual do alumínio à temperatura ambiente. A escala desta medição não permite conferi-lo."
+    },
+    "densidade": {
+      "valor": 2.699,
+      "unidade": "g/cm3",
+      "incerteza_95": null,
+      "origem": "calculado",
+      "observacao": "Pela composição e pela rede"
+    }
+  },
+  "ordem_quimica": {
+    "modelo": "não se aplica a um elemento puro"
+  },
+  "defeitos": [
+    {
+      "tipo": "impurezas",
+      "estado": "nao_medido"
+    },
+    {
+      "tipo": "lacunas",
+      "estado": "nao_medido",
+      "motivo": "Um átomo perdido na detecção parece uma lacuna"
+    },
+    {
+      "tipo": "contornos de grão",
+      "estado": "nao_medido"
+    }
+  ],
+  "fabricacao": {
+    "rota": "não informada",
+    "estado": "a_definir"
+  },
+  "criterios_de_aceitacao": [
+    {
+      "propriedade": "fracao_Al",
+      "alvo": 1,
+      "tolerancia": 0.005
+    },
+    {
+      "propriedade": "parametro_a_nm",
+      "alvo": 0.40495,
+      "tolerancia": 0.0005
+    },
+    {
+      "propriedade": "densidade_g_cm3",
+      "alvo": 2.699,
+      "tolerancia": 0.03
+    }
+  ],
+  "medicao": {
+    "tecnica": "tomografia por sonda atômica (instrumento Oxcart)",
+    "hipoteses": [
+      "reconstrução feita pelo autor dos dados",
+      "cristal único na região analisada",
+      "tolerâncias escolhidas para este exemplo"
+    ],
+    "qualidade": {
+      "erro_lateral": {
+        "tipo": "acima_de",
+        "valor_pm": 57,
+        "observacao": "A rede não aparece na lateral. 57 pm é o pior caso; para as famílias de planos mais prováveis, o limite passa de 127 pm."
+      },
+      "erro_profundidade": {
+        "tipo": "faixa",
+        "valor_pm": 31,
+        "maximo_pm": 60,
+        "observacao": "Depende da família de planos, que não foi identificada"
+      },
+      "erro_profundidade_relativo": 0.256,
+      "eficiencia_deteccao": null,
+      "fracao_rede_visivel": 0.146,
+      "deriva_escala": 0.2,
+      "observacao": "Medido no ponto mais nítido da amostra; no restante é igual ou pior"
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "formato": "receita-de-materia",
+  "versao": "0.2",
+  "identificacao": {
+    "nome": "Liga prata-ouro, exemplo virtual",
+    "exemplo_simulado": true,
+    "criado_em": "2026-12-29",
+    "observacao": "Amostra gerada em computador. Não descreve uma peça real."
+  },
+  "objeto": {
+    "geometria": {
+      "tipo": "cubo",
+      "aresta": {
+        "valor": 10,
+        "unidade": "mm",
+        "incerteza_95": null,
+        "origem": "suposto",
+        "observacao": "Tamanho escolhido para o exemplo"
+      }
+    },
+    "massa_prevista": {
+      "valor": 14.86,
+      "unidade": "g",
+      "incerteza_95": null,
+      "origem": "calculado"
+    },
+    "atomos_previstos": {
+      "valor": 5.88e+22,
+      "unidade": "átomos",
+      "incerteza_95": null,
+      "origem": "calculado"
+    },
+    "representatividade": {
+      "atomos_medidos": 18752,
+      "hipotese": "O objeto inteiro é igual à amostra medida",
+      "origem": "suposto"
+    }
+  },
+  "composicao": {
+    "base": "fração atômica",
+    "elementos": [
+      {
+        "simbolo": "Ag",
+        "fracao": {
+          "valor": 0.5024,
+          "unidade": "1",
+          "incerteza_95": 0.0072,
+          "origem": "medido"
+        }
+      },
+      {
+        "simbolo": "Au",
+        "fracao": {
+          "valor": 0.4976,
+          "unidade": "1",
+          "incerteza_95": 0.0072,
+          "origem": "medido"
+        }
+      }
+    ]
+  },
+  "estrutura": {
+    "rede": "cúbica de face centrada",
+    "grupo_espacial": "Fm-3m",
+    "parametro_a": {
+      "valor": 0.4082,
+      "unidade": "nm",
+      "incerteza_95": null,
+      "origem": "literatura",
+      "observacao": "Média entre Ag (0,4086 nm) e Au (0,4078 nm), arXiv:1604.02944"
+    },
+    "densidade": {
+      "valor": 14.86,
+      "unidade": "g/cm3",
+      "incerteza_95": null,
+      "origem": "calculado"
+    }
+  },
+  "ordem_quimica": {
+    "modelo": "Ising 2D entre vizinhos no plano (001)",
+    "acoplamento_J": {
+      "valor": -0.155,
+      "unidade": "1",
+      "incerteza_95": [
+        -0.169,
+        -0.142
+      ],
+      "origem": "estimado"
+    },
+    "alfa_primeiros_vizinhos": {
+      "valor": -0.163,
+      "unidade": "1",
+      "incerteza_95": [
+        -0.178,
+        -0.147
+      ],
+      "origem": "estimado",
+      "observacao": "Negativo: espécies diferentes tendem a ser vizinhas"
+    }
+  },
+  "defeitos": [
+    {
+      "tipo": "lacunas",
+      "estado": "nao_medido",
+      "motivo": "Com 81% de detecção, um átomo perdido e uma lacuna parecem iguais"
+    },
+    {
+      "tipo": "contornos de grão",
+      "estado": "nao_medido",
+      "motivo": "A amostra é um único cristal"
+    },
+    {
+      "tipo": "impurezas",
+      "estado": "nao_medido",
+      "motivo": "Não incluídas na simulação"
+    }
+  ],
+  "mapa_atomico": {
+    "arquivo": "mapa_atomico_AgAu.csv",
+    "sha256": "ebe6d9b4a1d64bf732c43eb9e66984cf218e350d530f108de4b107c04ed2415b",
+    "posicoes": 23040,
+    "probabilidade_media_de_acerto": 0.851,
+    "fracao_com_95_de_certeza": 0.431,
+    "uso": "Referência local. Não usar como cópia exata."
+  },
+  "fabricacao": {
+    "massas_por_100_g": {
+      "Ag": 35.6,
+      "Au": 64.4
+    },
+    "rota": "fusão dos dois metais e resfriamento",
+    "parametros_de_processo": null,
+    "estado": "a_definir",
+    "observacao": "Temperaturas, tempos e taxa de resfriamento precisam de um especialista e de ensaio"
+  },
+  "criterios_de_aceitacao": [
+    {
+      "propriedade": "fracao_Ag",
+      "alvo": 0.5024,
+      "tolerancia": 0.01
+    },
+    {
+      "propriedade": "densidade_g_cm3",
+      "alvo": 14.86,
+      "tolerancia": 0.15
+    },
+    {
+      "propriedade": "alfa_primeiros_vizinhos",
+      "alvo": -0.163,
+      "tolerancia": 0.03
+    }
+  ],
+  "medicao": {
+    "tecnica": "tomografia por sonda atômica (simulada)",
+    "eficiencia_deteccao": 0.81,
+    "erro_lateral_nm": 0.1,
+    "erro_em_profundidade_nm": 0,
+    "hipoteses": [
+      "rede perfeita e conhecida",
+      "camadas bem separadas",
+      "perdas ao acaso",
+      "erro lateral de tamanho conhecido"
+    ],
+    "qualidade": {
+      "erro_lateral": {
+        "tipo": "medido",
+        "valor_pm": 100,
+        "observacao": "Valor imposto na simulação"
+      },
+      "erro_profundidade": {
+        "tipo": "medido",
+        "valor_pm": 0,
+        "observacao": "A simulação não incluiu erro em profundidade"
+      },
+      "erro_profundidade_relativo": 0,
+      "eficiencia_deteccao": 0.81,
+      "fracao_rede_visivel": 1,
+      "deriva_escala": 0
+    }
+  }
+}

@@ -1,0 +1,465 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Receita de matéria com grau de confiança",
+  "description": "Descreve um material em níveis. Todo número diz de onde veio; o que foi medido ou estimado precisa ter incerteza.",
+  "type": "object",
+  "required": [
+    "formato",
+    "versao",
+    "identificacao",
+    "objeto",
+    "composicao",
+    "estrutura",
+    "ordem_quimica",
+    "defeitos",
+    "fabricacao",
+    "criterios_de_aceitacao",
+    "medicao"
+  ],
+  "properties": {
+    "formato": {
+      "const": "receita-de-materia"
+    },
+    "versao": {
+      "enum": [
+        "0.1",
+        "0.2"
+      ]
+    },
+    "identificacao": {
+      "type": "object",
+      "required": [
+        "nome",
+        "exemplo_simulado"
+      ],
+      "properties": {
+        "exemplo_simulado": {
+          "type": "boolean"
+        },
+        "nome": {
+          "type": "string"
+        }
+      }
+    },
+    "objeto": {
+      "type": "object",
+      "required": [
+        "geometria",
+        "representatividade"
+      ],
+      "properties": {
+        "massa_prevista": {
+          "$ref": "#/$defs/valor"
+        },
+        "atomos_previstos": {
+          "$ref": "#/$defs/valor"
+        },
+        "geometria": {
+          "type": "object"
+        },
+        "representatividade": {
+          "type": "object"
+        }
+      }
+    },
+    "composicao": {
+      "type": "object",
+      "required": [
+        "base",
+        "elementos"
+      ],
+      "properties": {
+        "elementos": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "simbolo",
+              "fracao"
+            ],
+            "properties": {
+              "simbolo": {
+                "type": "string",
+                "pattern": "^[A-Z][a-z]?$"
+              },
+              "fracao": {
+                "$ref": "#/$defs/valor"
+              }
+            }
+          }
+        },
+        "base": {
+          "type": "string"
+        }
+      }
+    },
+    "estrutura": {
+      "type": "object",
+      "required": [
+        "rede",
+        "parametro_a"
+      ],
+      "properties": {
+        "parametro_a": {
+          "$ref": "#/$defs/valor"
+        },
+        "densidade": {
+          "$ref": "#/$defs/valor"
+        },
+        "rede": {
+          "type": "string"
+        }
+      }
+    },
+    "ordem_quimica": {
+      "type": "object",
+      "required": [
+        "modelo"
+      ],
+      "properties": {
+        "acoplamento_J": {
+          "$ref": "#/$defs/valor"
+        },
+        "alfa_primeiros_vizinhos": {
+          "$ref": "#/$defs/valor"
+        },
+        "modelo": {
+          "type": "string"
+        }
+      }
+    },
+    "defeitos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "tipo",
+          "estado"
+        ],
+        "properties": {
+          "estado": {
+            "enum": [
+              "medido",
+              "nao_medido",
+              "ausente"
+            ]
+          },
+          "tipo": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "mapa_atomico": {
+      "type": "object",
+      "required": [
+        "arquivo",
+        "sha256",
+        "probabilidade_media_de_acerto"
+      ],
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "arquivo": {
+          "type": "string"
+        },
+        "probabilidade_media_de_acerto": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "fabricacao": {
+      "type": "object",
+      "required": [
+        "rota",
+        "estado"
+      ],
+      "properties": {
+        "estado": {
+          "enum": [
+            "a_definir",
+            "proposto",
+            "ensaiado"
+          ]
+        },
+        "rota": {
+          "type": "string"
+        }
+      }
+    },
+    "criterios_de_aceitacao": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "propriedade",
+          "alvo",
+          "tolerancia"
+        ],
+        "properties": {
+          "alvo": {
+            "type": "number"
+          },
+          "tolerancia": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "propriedade": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "medicao": {
+      "type": "object",
+      "required": [
+        "tecnica",
+        "hipoteses"
+      ],
+      "properties": {
+        "hipoteses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tecnica": {
+          "type": "string"
+        },
+        "qualidade": {
+          "type": "object",
+          "description": "O quanto a própria medição merece confiança. Use nao_se_aplica quando a técnica não localiza átomos.",
+          "required": [
+            "erro_lateral",
+            "erro_profundidade"
+          ],
+          "properties": {
+            "erro_lateral": {
+              "$ref": "#/$defs/erro_posicao"
+            },
+            "erro_profundidade": {
+              "$ref": "#/$defs/erro_posicao"
+            },
+            "erro_profundidade_relativo": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Erro em profundidade dividido pelo espaçamento entre planos"
+            },
+            "eficiencia_deteccao": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "fracao_rede_visivel": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Parte da amostra em que os planos atômicos aparecem"
+            },
+            "deriva_escala": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Variação do espaçamento aparente ao longo da amostra; 0,2 é 20%"
+            },
+            "observacao": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "$defs": {
+    "valor": {
+      "type": "object",
+      "required": [
+        "valor",
+        "unidade",
+        "origem"
+      ],
+      "properties": {
+        "valor": {
+          "type": "number"
+        },
+        "unidade": {
+          "type": "string"
+        },
+        "incerteza_95": {
+          "description": "Meia-largura, intervalo [mín, máx] ou null quando não se conhece",
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "origem": {
+          "$ref": "#/$defs/origem"
+        },
+        "observacao": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "origem": {
+                "enum": [
+                  "medido",
+                  "estimado"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "incerteza_95"
+            ],
+            "properties": {
+              "incerteza_95": {
+                "type": [
+                  "number",
+                  "array"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "origem": {
+      "enum": [
+        "medido",
+        "estimado",
+        "calculado",
+        "literatura",
+        "suposto"
+      ]
+    },
+    "erro_posicao": {
+      "type": "object",
+      "required": [
+        "tipo"
+      ],
+      "properties": {
+        "tipo": {
+          "enum": [
+            "medido",
+            "faixa",
+            "acima_de",
+            "abaixo_de",
+            "nao_medido",
+            "nao_se_aplica"
+          ]
+        },
+        "valor_pm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maximo_pm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "observacao": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "tipo": {
+                "enum": [
+                  "medido",
+                  "faixa",
+                  "acima_de",
+                  "abaixo_de"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "valor_pm"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "tipo": {
+                "const": "faixa"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "maximo_pm"
+            ]
+          }
+        }
+      ],
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "versao": {
+            "const": "0.2"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "medicao": {
+            "required": [
+              "qualidade"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
