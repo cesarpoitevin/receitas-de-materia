@@ -75,3 +75,8 @@ Receitas no formato 0.1 continuam valendo e aparecem com um aviso.
 | `testes/testar.php` | Testes: `php testes/testar.php` |
 
 Se usar no esquema uma palavra-chave que o validador não conhece, ele para com erro em vez de ignorá-la.
+
+## Licença
+
+Código e textos deste projeto: licença MIT, em [LICENSE](LICENSE).
+Os dados de alumínio usados na análise não estão aqui. São de Mehrpad Monajem, no [Zenodo](https://doi.org/10.5281/zenodo.10131887), com licença CC BY 4.0.
